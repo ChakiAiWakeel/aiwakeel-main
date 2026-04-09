@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AiWakeel Agency — AI Sales Bots for Real Estate & Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════
+   AIWAKEEL AGENCY v2 — LUXURY
+   Clean · Gold · Professional
+══════════════════════════════════ */
+:root {
+  --gold:      #C9A84C;
+  --gold-lt:   #E8C97A;
+  --gold-dk:   #7A5F28;
+  --gold-glow: rgba(201,168,76,0.14);
+  --gold-dim:  rgba(201,168,76,0.07);
+  --black:     #060606;
+  --ink:       #0A0A0A;
+  --d1:        #0F0F0F;
+  --d2:        #141414;
+  --d3:        #1A1A1A;
+  --d4:        #222;
+  --text:      #EDE5D5;
+  --mid:       #AFA090;
+  --dim:       #666050;
+  --border:    rgba(201,168,76,0.18);
+  --border-d:  rgba(201,168,76,0.07);
+  --nav-h:     68px;
+  --r:         12px;
+  --rl:        20px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--black); color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.65; overflow-x:hidden;
+}
+body.rtl{direction:rtl;font-family:'Tajawal',sans-serif;}
+
+/* Grain */
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:0.022;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--gold-dk);border-radius:2px;}
+
+h1,h2,h3{font-family:'Cormorant Garamond','Tajawal',serif;line-height:1.1;}
+body.rtl h1,body.rtl h2,body.rtl h3{font-family:'Tajawal',sans-serif;line-height:1.3;}
+.gold{color:var(--gold);}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  background:rgba(6,6,6,0.94);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border-d);
+  transition:border-color 0.3s;
+}
+#nav.scrolled{border-bottom-color:var(--border);}
+
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+  box-shadow:0 0 18px rgba(201,168,76,0.28);
+}
+.logo-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;color:var(--text);letter-spacing:0.03em;
+}
+body.rtl .logo-name{font-family:'Tajawal',sans-serif;font-size:18px;}
+.logo-name b{color:var(--gold);}
+
+.nav-mid{display:flex;align-items:center;gap:2px;}
+.nav-a{
+  color:var(--mid);text-decoration:none;
+  font-size:13px;font-weight:500;letter-spacing:0.02em;
+  padding:7px 14px;border-radius:8px;transition:all 0.2s;
+}
+.nav-a:hover{color:var(--gold);background:var(--gold-dim);}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+.lang-sw{
+  display:flex;background:var(--d3);border:1px solid var(--border-d);
+  border-radius:30px;padding:3px;gap:1px;
+}
+.lb{
+  background:none;border:none;color:var(--dim);
+  font-size:11px;font-weight:700;letter-spacing:0.05em;
+  padding:5px 11px;border-radius:20px;cursor:pointer;
+  transition:all 0.2s;font-family:inherit;
+}
+.lb.on{background:var(--gold);color:var(--black);}
+
+.btn-nav{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  color:var(--black);border:none;padding:9px 22px;border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;letter-spacing:0.03em;transition:all 0.25s;
+  box-shadow:0 0 20px rgba(201,168,76,0.2);
+}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 0 36px rgba(201,168,76,0.45);}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.burger span{display:block;width:20px;height:1.5px;background:var(--gold);border-radius:1px;transition:all 0.3s;}
+
+.mob{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+  background:rgba(6,6,6,0.98);backdrop-filter:blur(20px);z-index:899;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:30px;overflow-y:auto;
+}
+.mob.open{display:flex;}
+.mob a{
+  color:var(--text);text-decoration:none;
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  padding:13px 40px;border-radius:var(--r);width:100%;text-align:center;
+  border:1px solid var(--border-d);transition:all 0.2s;
+}
+body.rtl .mob a{font-family:'Tajawal',sans-serif;font-size:18px;}
+.mob a:hover,.mob a.active{border-color:var(--border);color:var(--gold);background:var(--gold-dim);}
+
+/* ── HERO ── */
+#hero{
+  position:relative;height:100vh;min-height:600px;
+  overflow:hidden;
+}
+#robotCanvas{position:absolute;inset:0;z-index:1;}
+.hero-vignette{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 80% at 70% 50%, transparent 30%, rgba(6,6,6,0.82) 80%),
+    linear-gradient(to bottom, rgba(6,6,6,0.3) 0%, transparent 15%, transparent 75%, rgba(6,6,6,1) 100%);
+}
+.hero-corners{position:absolute;inset:0;z-index:3;pointer-events:none;}
+.hc{position:absolute;width:48px;height:48px;}
+.hc-tl{top:calc(var(--nav-h) + 16px);left:20px;border-top:1px solid rgba(201,168,76,0.3);border-left:1px solid rgba(201,168,76,0.3);}
+.hc-tr{top:calc(var(--nav-h) + 16px);right:20px;border-top:1px solid rgba(201,168,76,0.3);border-right:1px solid rgba(201,168,76,0.3);}
+.hc-bl{bottom:20px;left:20px;border-bottom:1px solid rgba(201,168,76,0.3);border-left:1px solid rgba(201,168,76,0.3);}
+.hc-br{bottom:20px;right:20px;border-bottom:1px solid rgba(201,168,76,0.3);border-right:1px solid rgba(201,168,76,0.3);}
+
+/* Hero content — properly offset from nav */
+.hero-body{
+  position:relative;z-index:10;
+  height:100%;
+  display:flex;align-items:flex-end;
+  padding:0 48px calc(56px + 80px);
+  padding-top:var(--nav-h);
+}
+.hero-text{max-width:540px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border);border-radius:30px;
+  padding:5px 14px;margin-bottom:22px;
+  font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold-lt);
+}
+.ey-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:edot 2.5s infinite;}
+
+.hero-h{
+  font-size:clamp(46px,6.5vw,88px);
+  font-weight:700;line-height:0.97;
+  margin-bottom:22px;letter-spacing:-0.01em;
+}
+body.rtl .hero-h{font-size:clamp(36px,5vw,68px);line-height:1.2;}
+.hero-h em{color:var(--gold);font-style:italic;}
+
+.hero-p{
+  font-size:16px;color:var(--mid);
+  max-width:460px;line-height:1.8;margin-bottom:34px;
+}
+body.rtl .hero-p{max-width:100%;}
+.hero-p strong{color:var(--text);}
+
+.hero-btns{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:44px;}
+.btn-g{
+  background:linear-gradient(135deg,var(--gold),#A07830);color:var(--black);
+  border:none;padding:14px 30px;border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:0.03em;cursor:pointer;transition:all 0.25s;
+  box-shadow:0 0 26px rgba(201,168,76,0.22);
+}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(201,168,76,0.48);}
+.btn-o{
+  background:rgba(6,6,6,0.6);color:var(--text);
+  border:1px solid var(--border);padding:14px 30px;border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  cursor:pointer;transition:all 0.25s;backdrop-filter:blur(10px);
+}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);}
+
+/* Proof — bottom strip */
+.hero-proof{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border-d);border-radius:var(--r);overflow:hidden;
+  background:rgba(6,6,6,0.6);backdrop-filter:blur(14px);
+  max-width:400px;
+}
+.pi{padding:14px 18px;text-align:center;border-right:1px solid var(--border-d);}
+.pi:last-child{border-right:none;}
+.pi-n{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:700;color:var(--gold);line-height:1;
+}
+body.rtl .pi-n{font-family:'Tajawal',sans-serif;}
+.pi-l{display:block;font-size:10px;color:var(--dim);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px;}
+
+/* Scroll arrow */
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  z-index:10;display:flex;flex-direction:column;align-items:center;gap:6px;
+  cursor:pointer;text-decoration:none;
+}
+.scroll-cue span{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,168,76,0.45);}
+.sc-arrow{
+  width:28px;height:28px;border:1px solid rgba(201,168,76,0.3);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:12px;animation:scArrow 2s infinite;
+}
+
+/* ── MARQUEE ── */
+.mq{
+  position:relative;z-index:10;
+  border-top:1px solid var(--border-d);border-bottom:1px solid var(--border-d);
+  background:var(--d1);overflow:hidden;padding:13px 0;
+}
+.mq-track{display:flex;gap:60px;animation:mScroll 22s linear infinite;white-space:nowrap;}
+.mq-item{
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);
+}
+.mq-item b{color:var(--gold);}
+
+/* ── SECTIONS ── */
+.sec{padding:100px 48px;position:relative;z-index:10;}
+.sec-alt{background:var(--d1);}
+.sec-sm{padding:70px 48px;position:relative;z-index:10;}
+.wrap{max-width:1120px;margin:0 auto;}
+.wrap-md{max-width:860px;margin:0 auto;}
+
+.sec-tag{
+  display:block;font-size:11px;font-weight:600;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.sec-h{font-size:clamp(32px,4vw,54px);font-weight:700;margin-bottom:16px;}
+.sec-p{font-size:15px;color:var(--mid);max-width:500px;line-height:1.75;}
+body.rtl .sec-p{max-width:100%;}
+
+/* Gold line divider */
+.gdiv{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.25;}
+
+/* ── NICHE CARDS (main feature) ── */
+.niches{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;}
+.nc{
+  background:var(--d2);border:1px solid var(--border-d);
+  border-radius:var(--rl);padding:40px;
+  position:relative;overflow:hidden;cursor:default;transition:all 0.35s;
+}
+.nc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.35s;
+}
+.nc:hover{border-color:var(--border);transform:translateY(-5px);box-shadow:0 30px 70px rgba(0,0,0,0.55);}
+.nc:hover::before{opacity:1;}
+
+.nc-badge{
+  position:absolute;top:20px;right:20px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  color:var(--black);font-size:10px;font-weight:800;
+  padding:4px 12px;border-radius:20px;letter-spacing:0.07em;
+}
+body.rtl .nc-badge{right:auto;left:20px;}
+
+.nc-icon{font-size:46px;margin-bottom:18px;display:block;}
+.nc-title{
+  font-size:clamp(26px,2.5vw,34px);font-weight:700;
+  margin-bottom:10px;
+}
+.nc-desc{font-size:14.5px;color:var(--mid);line-height:1.75;margin-bottom:24px;}
+.nc-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
+.nc-list li{
+  display:flex;align-items:flex-start;gap:11px;
+  font-size:14px;color:var(--mid);line-height:1.55;
+}
+.nc-list li::before{content:'—';color:var(--gold);font-weight:700;flex-shrink:0;}
+.nc-tag{
+  background:var(--gold-dim);border:1px solid var(--border);
+  border-radius:8px;padding:11px 15px;
+  font-size:13px;color:var(--gold);font-weight:600;
+}
+
+/* ── WHY — 6 STEPS ── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px;}
+.step{
+  background:var(--d2);border:1px solid var(--border-d);
+  border-radius:var(--rl);padding:30px;transition:all 0.3s;
+}
+.step:hover{border-color:var(--border);transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,0.45);}
+.step-top{display:flex;align-items:center;gap:13px;margin-bottom:16px;}
+.step-n{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(201,168,76,0.14),rgba(201,168,76,0.04));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--gold);
+}
+body.rtl .step-n{font-family:'Tajawal',sans-serif;}
+.step-icon{font-size:22px;}
+.step-t{font-size:16px;font-weight:700;color:var(--text);margin-bottom:7px;}
+.step-d{font-size:13.5px;color:var(--mid);line-height:1.7;}
+
+/* ── PRICING ── */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px;}
+.pc{
+  background:var(--d2);border:1px solid var(--border-d);
+  border-radius:var(--rl);padding:34px;
+  position:relative;transition:all 0.3s;
+}
+.pc:hover{transform:translateY(-4px);border-color:var(--border);}
+.pc-feat{
+  border-color:var(--border);
+  background:linear-gradient(160deg,rgba(201,168,76,0.08) 0%,var(--d2) 60%);
+  transform:scale(1.02);
+}
+.pc-feat:hover{transform:scale(1.02) translateY(-4px);}
+.pc-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  color:var(--black);font-size:10px;font-weight:800;
+  padding:3px 14px;border-radius:20px;letter-spacing:0.07em;white-space:nowrap;
+}
+.pc-tier{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;}
+.pc-amt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:50px;font-weight:700;color:var(--text);line-height:1;
+}
+body.rtl .pc-amt{font-family:'Tajawal',sans-serif;}
+.pc-amt span{font-family:'DM Sans',sans-serif;font-size:16px;color:var(--mid);font-weight:400;}
+.pc-mo{font-size:13px;color:var(--dim);margin:7px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--border-d);}
+.pc-mo strong{color:var(--gold);}
+.pc-desc{font-size:13.5px;color:var(--mid);line-height:1.7;margin-bottom:22px;}
+.pc-ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:26px;}
+.pc-ul li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--mid);}
+.pc-check{color:var(--gold);font-weight:700;flex-shrink:0;}
+.pc-btn{
+  width:100%;padding:13px;border-radius:9px;
+  font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s;border:none;
+}
+.pc-gold{background:linear-gradient(135deg,var(--gold),#A07830);color:var(--black);}
+.pc-gold:hover{box-shadow:0 0 28px rgba(201,168,76,0.4);}
+.pc-line{background:transparent;color:var(--text);border:1px solid var(--border);}
+.pc-line:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── TESTIMONIALS ── */
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px;}
+.tc{
+  background:var(--d2);border:1px solid var(--border-d);
+  border-radius:var(--rl);padding:28px;transition:all 0.3s;
+}
+.tc:hover{border-color:var(--border);transform:translateY(-3px);}
+.tc-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:14px;}
+.tc-q{
+  font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;
+  color:var(--text);line-height:1.65;margin-bottom:18px;
+}
+body.rtl .tc-q{font-family:'Tajawal',sans-serif;font-style:normal;font-size:15px;}
+.tc-au{display:flex;align-items:center;gap:12px;}
+.tc-av{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  background:var(--d3);border:1px solid var(--border-d);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.tc-name{font-size:13px;font-weight:700;}
+.tc-role{font-size:11px;color:var(--dim);}
+.tc-stat{margin-top:14px;padding:9px 13px;background:var(--gold-dim);border-radius:7px;font-size:12px;color:var(--gold);font-weight:600;}
+
+/* ── FAQ ── */
+.faq-list{margin-top:48px;}
+.fi{border:1px solid var(--border-d);border-radius:var(--r);margin-bottom:9px;overflow:hidden;}
+.fq{
+  width:100%;background:var(--d2);border:none;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:19px 24px;cursor:pointer;
+  color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;
+  text-align:left;transition:background 0.2s;gap:12px;
+}
+body.rtl .fq{text-align:right;}
+.fq:hover{background:var(--d3);}
+.fq.on{background:var(--d3);color:var(--gold);}
+.fq-arrow{color:var(--gold);font-size:19px;flex-shrink:0;transition:transform 0.3s;}
+.fq.on .fq-arrow{transform:rotate(45deg);}
+.fa{max-height:0;overflow:hidden;background:var(--d3);transition:max-height 0.4s ease,padding 0.3s;padding:0 24px;}
+.fa.on{max-height:300px;padding:18px 24px;border-top:1px solid var(--border-d);}
+.fa p{font-size:14px;color:var(--mid);line-height:1.8;}
+
+/* ── CTA SECTION ── */
+.cta-wrap{text-align:center;max-width:680px;margin:0 auto;}
+.cta-h{font-size:clamp(38px,5.5vw,68px);font-weight:700;line-height:1.0;margin-bottom:18px;}
+.cta-p{font-size:16px;color:var(--mid);max-width:460px;margin:0 auto 34px;line-height:1.75;}
+body.rtl .cta-p{max-width:100%;}
+.cta-row{display:flex;gap:12px;max-width:420px;margin:0 auto 14px;flex-wrap:wrap;}
+.cta-inp{
+  flex:1;min-width:190px;background:var(--d3);border:1px solid var(--border-d);
+  border-radius:9px;padding:13px 17px;color:var(--text);
+  font-size:14px;font-family:'DM Sans',sans-serif;outline:none;
+  transition:border-color 0.2s;
+}
+.cta-inp:focus{border-color:var(--border);}
+.cta-inp::placeholder{color:var(--dim);}
+.cta-note{font-size:12px;color:var(--dim);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);border-top:1px solid var(--border-d);padding:56px 48px 30px;}
+.ft-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px;}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:10px;}
+body.rtl .ft-logo{font-family:'Tajawal',sans-serif;}
+.ft-logo b{color:var(--gold);}
+.ft-desc{font-size:13px;color:var(--dim);line-height:1.75;max-width:230px;}
+body.rtl .ft-desc{max-width:100%;}
+.ft-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.ft-col a{display:block;color:var(--dim);text-decoration:none;font-size:13px;margin-bottom:8px;transition:color 0.2s;}
+.ft-col a:hover{color:var(--gold);}
+.ft-bot{max-width:1120px;margin:0 auto;border-top:1px solid var(--border-d);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ft-bot p{font-size:12px;color:var(--dim);}
+.ft-legal{display:flex;gap:18px;}
+.ft-legal a{font-size:12px;color:var(--dim);text-decoration:none;transition:color 0.2s;}
+.ft-legal a:hover{color:var(--gold);}
+.ft-disc{max-width:1120px;margin:18px auto 0;font-size:11px;color:var(--dim);opacity:0.45;text-align:center;line-height:1.65;}
+
+/* ── WHATSAPP DEMO MODAL ── */
+#waModal{
+  display:none;position:fixed;inset:0;z-index:9000;
+  background:rgba(0,0,0,0.92);backdrop-filter:blur(16px);
+  align-items:center;justify-content:center;padding:20px;
+}
+#waModal.open{display:flex;}
+.wa-box{
+  background:var(--d2);border:1px solid var(--border);
+  border-radius:var(--rl);
+  width:100%;max-width:440px;
+  box-shadow:0 40px 80px rgba(0,0,0,0.8);
+  overflow:hidden;animation:popIn 0.35s ease;
+}
+.wa-header{
+  background:#075E54;padding:13px 18px;
+  display:flex;align-items:center;gap:12px;
+}
+.wa-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.wa-hname{font-size:15px;font-weight:700;color:#fff;}
+.wa-hstat{font-size:11px;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:5px;}
+.wa-online{width:6px;height:6px;background:#25D366;border-radius:50%;box-shadow:0 0 6px #25D366;}
+.wa-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.7);font-size:22px;cursor:pointer;padding:0 4px;line-height:1;}
+.wa-close:hover{color:#fff;}
+
+.wa-msgs{
+  height:380px;overflow-y:auto;padding:16px;
+  background:#0a1a12;
+  display:flex;flex-direction:column;gap:10px;
+}
+.wa-msgs::-webkit-scrollbar{width:3px;}
+.wa-msgs::-webkit-scrollbar-thumb{background:#128C7E;border-radius:2px;}
+
+.wm{max-width:82%;padding:9px 13px;border-radius:12px;font-size:13.5px;line-height:1.55;position:relative;animation:msgSlide 0.3s ease;}
+.wm.bot{background:#1F2C34;color:#E8E0D0;border-bottom-left-radius:3px;align-self:flex-start;}
+.wm.user{background:#005C4B;color:#fff;border-bottom-right-radius:3px;align-self:flex-end;}
+.wm-time{font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;text-align:right;}
+.wm-check{color:#53BDEB;font-size:11px;}
+
+.wa-opts{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:#0a1a12;}
+.wo{
+  background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.3);
+  color:#25D366;padding:6px 13px;border-radius:20px;
+  font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s;
+}
+.wo:hover{background:rgba(37,211,102,0.18);}
+
+.wa-inp-row{
+  border-top:1px solid rgba(255,255,255,0.07);padding:11px;
+  background:#1F2C34;display:flex;gap:8px;align-items:center;
+}
+.wa-inp{
+  flex:1;background:#2A3942;border:none;border-radius:24px;
+  padding:9px 14px;color:#E8E0D0;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;
+}
+.wa-inp::placeholder{color:#6A7A80;}
+.wa-send{
+  width:38px;height:38px;background:#00A884;border:none;border-radius:50%;
+  color:#fff;font-size:16px;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.wa-send:hover{background:#008A6E;}
+
+/* WA typing */
+.wm-typing .wm{background:#1F2C34;padding:12px 16px;}
+.td{display:inline-block;width:7px;height:7px;background:#6A9A8A;border-radius:50%;margin:0 2px;animation:tb 1.2s infinite;}
+.td:nth-child(2){animation-delay:0.2s}.td:nth-child(3){animation-delay:0.4s}
+
+/* ── WA FAB BUTTON ── */
+.wa-fab{
+  position:fixed;bottom:28px;right:28px;z-index:8000;
+  width:60px;height:60px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;
+  box-shadow:0 6px 30px rgba(37,211,102,0.45);
+  animation:fabPulse 3s infinite;transition:transform 0.2s;
+}
+body.rtl .wa-fab{right:auto;left:28px;}
+.wa-fab:hover{transform:scale(1.08);}
+.wa-fab-label{
+  position:absolute;right:70px;top:50%;transform:translateY(-50%);
+  background:var(--d2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 12px;
+  font-size:12px;font-weight:600;color:var(--text);
+  white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity 0.3s;
+}
+body.rtl .wa-fab-label{right:auto;left:70px;}
+.wa-fab:hover .wa-fab-label{opacity:1;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}
+
+/* ── KEYFRAMES ── */
+@keyframes edot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+@keyframes scArrow{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(5px);opacity:0.55}}
+@keyframes mScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes msgSlide{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tb{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+@keyframes popIn{from{opacity:0;transform:scale(0.94) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes fabPulse{0%,100%{box-shadow:0 6px 30px rgba(37,211,102,0.45)}50%{box-shadow:0 6px 50px rgba(37,211,102,0.7)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .niches{grid-template-columns:1fr;}
+  .prices{grid-template-columns:1fr;}
+  .pc-feat{transform:none;}
+  .pc-feat:hover{transform:translateY(-4px);}
+  .tests{grid-template-columns:1fr 1fr;}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:30px;}
+  .steps{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  :root{--nav-h:62px;}
+  #nav{padding:0 18px;}
+  .nav-mid,.btn-nav{display:none;}
+  .burger{display:flex;}
+  .sec,.sec-sm{padding:64px 20px;}
+  .hero-body{padding:0 20px calc(50px + 72px);padding-top:var(--nav-h);}
+  .tests{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:24px;}
+  .ft-bot{flex-direction:column;text-align:center;}
+  footer{padding:44px 20px 24px;}
+  .wa-fab{bottom:20px;right:20px;}
+}
+@media(max-width:480px){
+  .ft-grid{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+  .hero-btns .btn-g,.hero-btns .btn-o{text-align:center;}
+  .hero-proof{grid-template-columns:repeat(3,1fr);}
+  .wa-box{max-height:90vh;}
+  .wa-msgs{height:300px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#" onclick="return false;">
+    <div class="logo-mark">⚖️</div>
+    <div class="logo-name">Ai<b>Wakeel</b> Agency</div>
+  </a>
+  <div class="nav-mid">
+    <a class="nav-a" href="#why"   data-i18n="n_why">How It Works</a>
+    <a class="nav-a" href="#niches" data-i18n="n_ni">Industries</a>
+    <a class="nav-a" href="#price"  data-i18n="n_pr">Pricing</a>
+    <a class="nav-a" href="#faq"    data-i18n="n_fq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-sw">
+      <button class="lb on" data-lang="en" onclick="L('en')">EN</button>
+      <button class="lb"    data-lang="ar" onclick="L('ar')">AR</button>
+      <button class="lb"    data-lang="tr" onclick="L('tr')">TR</button>
+    </div>
+    <button class="btn-nav" onclick="scroll2('cta')" data-i18n="n_cta">Free Demo</button>
+    <button class="burger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob">
+  <a href="#why"    onclick="closeMob()" data-i18n="n_why">How It Works</a>
+  <a href="#niches" onclick="closeMob()" data-i18n="n_ni">Industries</a>
+  <a href="#price"  onclick="closeMob()" data-i18n="n_pr">Pricing</a>
+  <a href="#faq"    onclick="closeMob()" data-i18n="n_fq">FAQ</a>
+  <a href="#cta"    onclick="closeMob()" class="active" data-i18n="n_cta">Free Demo</a>
+  <div class="lang-sw" style="margin-top:10px;">
+    <button class="lb on" data-lang="en" onclick="L('en')">EN</button>
+    <button class="lb"    data-lang="ar" onclick="L('ar')">AR</button>
+    <button class="lb"    data-lang="tr" onclick="L('tr')">TR</button>
+  </div>
+</div>
+
+<section id="hero">
+  <div id="robotCanvas"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-corners">
+    <div class="hc hc-tl"></div><div class="hc hc-tr"></div>
+    <div class="hc hc-bl"></div><div class="hc hc-br"></div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-text">
+      <div class="eyebrow">
+        <div class="ey-dot"></div>
+        <span data-i18n="h_ey">AI Sales Bots · Real Estate · Beauty</span>
+      </div>
+      <h1 class="hero-h">
+        <span data-i18n="h1a">Your Bot</span><br>
+        <em data-i18n="h1b">Sells.</em><br>
+        <span data-i18n="h1c">While You Sleep.</span>
+      </h1>
+      <p class="hero-p" data-i18n="h_p">We build <strong>AI sales agents</strong> that qualify leads, book appointments and follow up automatically — in English, Arabic & Turkish. 24 hours a day.</p>
+      <div class="hero-btns">
+        <button class="btn-g" onclick="openWA()" data-i18n="h_b1">Try WhatsApp Demo →</button>
+        <button class="btn-o" onclick="scroll2('why')" data-i18n="h_b2">How It Works</button>
+      </div>
+      <div class="hero-proof">
+        <div class="pi"><span class="pi-n">3×</span><span class="pi-l" data-i18n="p1">More Deals</span></div>
+        <div class="pi"><span class="pi-n">24/7</span><span class="pi-l" data-i18n="p2">Always On</span></div>
+        <div class="pi"><span class="pi-n">80%</span><span class="pi-l" data-i18n="p3">Less Effort</span></div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#why" onclick="scroll2('why');return false;">
+    <span data-i18n="sc">Scroll down</span>
+    <div class="sc-arrow">↓</div>
+  </a>
+</section>
+
+<div class="mq">
+  <div class="mq-track" id="mqt">
+    <div class="mq-item"><b>✦</b><span data-i18n="m1">WhatsApp Integration</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m2">Lead Qualification</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m3">Appointment Booking</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m4">Follow-Up Automation</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m5">Arabic · English · Turkish</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m6">Real Estate</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m7">Beauty & Clinics</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m8">CRM Integration</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m1">WhatsApp Integration</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m2">Lead Qualification</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m3">Appointment Booking</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m4">Follow-Up Automation</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m5">Arabic · English · Turkish</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m6">Real Estate</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m7">Beauty & Clinics</span></div>
+    <div class="mq-item"><b>✦</b><span data-i18n="m8">CRM Integration</span></div>
+  </div>
+</div>
+
+<section class="sec" id="niches">
+  <div class="wrap rv">
+    <span class="sec-tag" data-i18n="ni_tag">Industries</span>
+    <h2 class="sec-h" data-i18n="ni_h">Two Niches.<br>Maximum <em class="gold" style="font-style:italic;">Impact.</em></h2>
+    <p class="sec-p" data-i18n="ni_p">We focus on the two highest-ROI industries for Arabic-speaking markets in Europe and the Gulf.</p>
+    <div class="niches">
+      <div class="nc rv d1">
+        <div class="nc-badge" data-i18n="nb1">⭐ Highest ROI</div>
+        <span class="nc-icon">🏡</span>
+        <h3 class="nc-title" data-i18n="nc1_t">Real Estate</h3>
+        <p class="nc-desc" data-i18n="nc1_d">Arabic and international property agents in Germany, Austria and Switzerland lose deals every day to slow response times. Our bot replies in under 1 second, qualifies buyers and books viewings — while you focus on closing.</p>
+        <ul class="nc-list">
+          <li data-i18n="nc1_1">Instant lead qualification — budget, location, financing, timeline</li>
+          <li data-i18n="nc1_2">Property matching and presentation with photos</li>
+          <li data-i18n="nc1_3">Viewing appointments booked directly into your calendar</li>
+          <li data-i18n="nc1_4">Automatic follow-up after 1, 3 and 7 days</li>
+          <li data-i18n="nc1_5">Arabic, English & Turkish — native support</li>
+        </ul>
+        <div class="nc-tag" data-i18n="nc1_r">💰 Result: 3× more viewings · 2× more closed deals</div>
+      </div>
+      <div class="nc rv d2">
+        <span class="nc-icon">✨</span>
+        <h3 class="nc-title" data-i18n="nc2_t">Beauty & Aesthetic Clinics</h3>
+        <p class="nc-desc" data-i18n="nc2_d">Botox, fillers, hair transplants, laser treatments — your clients ask at midnight when your reception is closed. Our bot books the appointment, explains treatments and upsells additional services. Automatically.</p>
+        <ul class="nc-list">
+          <li data-i18n="nc2_1">Treatment explanations and transparent pricing</li>
+          <li data-i18n="nc2_2">Consultation and treatment booking around the clock</li>
+          <li data-i18n="nc2_3">Intelligent upselling: "Many clients also combine this with..."</li>
+          <li data-i18n="nc2_4">Pre-appointment reminders to eliminate no-shows</li>
+          <li data-i18n="nc2_5">Post-treatment review collection</li>
+        </ul>
+        <div class="nc-tag" data-i18n="nc2_r">💰 Result: 40% more bookings · Significantly fewer no-shows</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gdiv"></div>
+
+<section class="sec sec-alt" id="why">
+  <div class="wrap rv">
+    <span class="sec-tag" data-i18n="w_tag">The Process</span>
+    <h2 class="sec-h" data-i18n="w_h">From First Message<br>to <em class="gold" style="font-style:italic;">Closed Deal</em></h2>
+    <p class="sec-p" data-i18n="w_p">Six automated steps that turn cold contacts into qualified, booked clients.</p>
+    <div class="steps">
+      <div class="step rv d1">
+        <div class="step-top"><div class="step-n">01</div><span class="step-icon">📲</span></div>
+        <div class="step-t" data-i18n="s1t">Lead Arrives</div>
+        <p class="step-d" data-i18n="s1d">WhatsApp, Instagram or your website — the bot responds in under 1 second, 24/7, in the visitor's language.</p>
+      </div>
+      <div class="step rv d2">
+        <div class="step-top"><div class="step-n">02</div><span class="step-icon">🎯</span></div>
+        <div class="step-t" data-i18n="s2t">Qualification</div>
+        <p class="step-d" data-i18n="s2d">Budget, location, intent, timeline — extracted automatically. Serious buyers are flagged. Time-wasters filtered.</p>
+      </div>
+      <div class="step rv d3">
+        <div class="step-top"><div class="step-n">03</div><span class="step-icon">💡</span></div>
+        <div class="step-t" data-i18n="s3t">Matching</div>
+        <p class="step-d" data-i18n="s3d">The right property or treatment is presented. Questions answered. Trust built. All automatically.</p>
+      </div>
+      <div class="step rv d1">
+        <div class="step-top"><div class="step-n">04</div><span class="step-icon">📅</span></div>
+        <div class="step-t" data-i18n="s4t">Appointment Booking</div>
+        <p class="step-d" data-i18n="s4d">Direct calendar integration. No back-and-forth. Confirmed meetings only.</p>
+      </div>
+      <div class="step rv d2">
+        <div class="step-top"><div class="step-n">05</div><span class="step-icon">🔄</span></div>
+        <div class="step-t" data-i18n="s5t">Automated Follow-Up</div>
+        <p class="step-d" data-i18n="s5d">After 1, 3 and 7 days the bot follows up automatically. This is where most deals are won — and where 99% of competitors give up.</p>
+      </div>
+      <div class="step rv d3">
+        <div class="step-top"><div class="step-n">06</div><span class="step-icon">🤝</span></div>
+        <div class="step-t" data-i18n="s6t">Handover to You</div>
+        <p class="step-d" data-i18n="s6d">Only qualified, interested leads reach you — with their full profile, budget and intent score. You just close.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gdiv"></div>
+
+<section class="sec" id="price">
+  <div class="wrap rv">
+    <span class="sec-tag" data-i18n="pr_tag">Investment</span>
+    <h2 class="sec-h" data-i18n="pr_h">Transparent,<br><em class="gold" style="font-style:italic;">Honest</em> Pricing</h2>
+    <p class="sec-p" data-i18n="pr_p">One-time setup fee + monthly maintenance. No hidden costs. No long contracts.</p>
+    <div class="prices">
+      <div class="pc rv d1">
+        <div class="pc-tier" data-i18n="pc1_tier">🟢 Starter</div>
+        <div class="pc-amt">1.499<span>€</span></div>
+        <div class="pc-mo" data-i18n="pc1_mo">+ <strong>199€</strong>/month maintenance</div>
+        <p class="pc-desc" data-i18n="pc1_d">For small businesses ready to automate their first customer touchpoint.</p>
+        <ul class="pc-ul">
+          <li><span class="pc-check">✦</span><span data-i18n="pc1_1">Website chatbot</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc1_2">FAQ & appointment booking</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc1_3">1 language</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc1_4">Email support</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc1_5">Live in 5 days</span></li>
+        </ul>
+        <button class="pc-btn pc-line" onclick="scroll2('cta')" data-i18n="pc1_btn">Get Started</button>
+      </div>
+      <div class="pc pc-feat rv d2">
+        <div class="pc-badge" data-i18n="pc2_b">⚡ Most Popular</div>
+        <div class="pc-tier" data-i18n="pc2_tier">🔵 Professional</div>
+        <div class="pc-amt">2.999<span>€</span></div>
+        <div class="pc-mo" data-i18n="pc2_mo">+ <strong>299€</strong>/month maintenance</div>
+        <p class="pc-desc" data-i18n="pc2_d">The complete sales funnel. Qualification, booking, follow-up. This is where serious revenue growth happens.</p>
+        <ul class="pc-ul">
+          <li><span class="pc-check">✦</span><span data-i18n="pc2_1">Website + WhatsApp bot</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc2_2">Full lead qualification flow</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc2_3">Calendar booking + sync</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc2_4">Follow-up (1 / 3 / 7 days)</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc2_5">3 languages (EN / AR / TR)</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc2_6">Monthly performance report</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc2_7">Live in 7 days</span></li>
+        </ul>
+        <button class="pc-btn pc-gold" onclick="scroll2('cta')" data-i18n="pc2_btn">Start Now →</button>
+      </div>
+      <div class="pc rv d3">
+        <div class="pc-tier" data-i18n="pc3_tier">🔴 Enterprise</div>
+        <div class="pc-amt">4.999<span>€</span></div>
+        <div class="pc-mo" data-i18n="pc3_mo">+ <strong>499€</strong>/month maintenance</div>
+        <p class="pc-desc" data-i18n="pc3_d">Full AI revenue system with CRM, voice messages and custom branding.</p>
+        <ul class="pc-ul">
+          <li><span class="pc-check">✦</span><span data-i18n="pc3_1">Everything in Professional</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc3_2">CRM integration (HubSpot / Pipedrive)</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc3_3">Voice message bot</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc3_4">Instagram DM automation</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc3_5">Custom AI persona & branding</span></li>
+          <li><span class="pc-check">✦</span><span data-i18n="pc3_6">Dedicated account manager</span></li>
+        </ul>
+        <button class="pc-btn pc-line" onclick="scroll2('cta')" data-i18n="pc3_btn">Contact Us</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:11.5px;color:var(--dim);margin-top:24px;opacity:0.6;" data-i18n="pr_note">All prices exclude applicable VAT. Cancel your monthly subscription at any time.</p>
+  </div>
+</section>
+
+<div class="gdiv"></div>
+
+<section class="sec sec-alt" id="results">
+  <div class="wrap rv">
+    <span class="sec-tag" data-i18n="te_tag">Results</span>
+    <h2 class="sec-h" data-i18n="te_h">What Our <em class="gold" style="font-style:italic;">Clients Say</em></h2>
+    <div class="tests">
+      <div class="tc rv d1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-q" data-i18n="t1q">"Before, I was losing leads because I couldn't respond fast enough. Now the bot books the viewing appointment before I even wake up."</p>
+        <div class="tc-au"><div class="tc-av">🏡</div><div><div class="tc-name">Ahmed K.</div><div class="tc-role" data-i18n="t1r">Real Estate Agent, Frankfurt</div></div></div>
+        <div class="tc-stat" data-i18n="t1s">+3 closed deals in the first month</div>
+      </div>
+      <div class="tc rv d2">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-q" data-i18n="t2q">"My clients write at midnight on WhatsApp. The bot replies instantly, explains the treatments and books the appointment. Perfect."</p>
+        <div class="tc-au"><div class="tc-av">✨</div><div><div class="tc-name">Layla M.</div><div class="tc-role" data-i18n="t2r">Beauty Studio, Berlin</div></div></div>
+        <div class="tc-stat" data-i18n="t2s">40% more bookings · 0% extra effort</div>
+      </div>
+      <div class="tc rv d3">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-q" data-i18n="t3q">"The follow-up system is pure gold. Clients who never responded came back after 7 days and signed. We would have lost those deals."</p>
+        <div class="tc-au"><div class="tc-av">⚖️</div><div><div class="tc-name">Dr. Khalid R.</div><div class="tc-role" data-i18n="t3r">Law Firm, Munich</div></div></div>
+        <div class="tc-stat" data-i18n="t3s">30% more consultations booked</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gdiv"></div>
+
+<section class="sec" id="faq">
+  <div class="wrap-md rv">
+    <span class="sec-tag" style="text-align:center;display:block;" data-i18n="fq_tag">Questions</span>
+    <h2 class="sec-h" style="text-align:center;" data-i18n="fq_h">Frequently Asked<br><em class="gold" style="font-style:italic;">Questions</em></h2>
+    <div class="faq-list">
+      <div class="fi"><button class="fq"><span data-i18n="f1q">How long does setup take?</span><span class="fq-arrow">+</span></button><div class="fa"><p data-i18n="f1a">Starter bots go live in 5 business days. Professional and Enterprise take 7–10 days. After a 30-minute discovery call we build, you review, and we launch. Simple.</p></div></div>
+      <div class="fi"><button class="fq"><span data-i18n="f2q">Do I need technical knowledge?</span><span class="fq-arrow">+</span></button><div class="fa"><p data-i18n="f2a">None at all. We handle everything. You receive a simple handover guide and direct WhatsApp support from your account manager.</p></div></div>
+      <div class="fi"><button class="fq"><span data-i18n="f3q">Does it work on WhatsApp?</span><span class="fq-arrow">+</span></button><div class="fa"><p data-i18n="f3a">Yes — from Professional tier onwards we integrate WhatsApp Business API. This is the #1 channel for Arabic and Turkish-speaking clients in Germany and the GCC.</p></div></div>
+      <div class="fi"><button class="fq"><span data-i18n="f4q">What if the bot doesn't know the answer?</span><span class="fq-arrow">+</span></button><div class="fa"><p data-i18n="f4a">The bot gracefully handles gaps and immediately offers to connect the client with you directly — via WhatsApp, email or phone. No client ever goes unanswered.</p></div></div>
+      <div class="fi"><button class="fq"><span data-i18n="f5q">What does the monthly fee cover exactly?</span><span class="fq-arrow">+</span></button><div class="fa"><p data-i18n="f5a">Hosting of all bot infrastructure, monthly optimizations based on real conversations, technical support, and updates when platforms change (WhatsApp API, Instagram, etc.).</p></div></div>
+      <div class="fi"><button class="fq"><span data-i18n="f6q">Is Arabic dialect handled correctly?</span><span class="fq-arrow">+</span></button><div class="fa"><p data-i18n="f6a">Yes, fully. Gulf, Egyptian and Levantine dialects are all supported natively. Turkish and English too. RTL layout is built in. The bot feels local to every user.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gdiv"></div>
+
+<section class="sec sec-alt" id="cta">
+  <div class="wrap">
+    <div class="cta-wrap rv">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:22px;">
+        <div class="ey-dot"></div>
+        <span data-i18n="ct_ey">Limited Availability · 2 Spots This Month</span>
+      </div>
+      <h2 class="cta-h">
+        <span data-i18n="ct_h1">Your Agent.</span><br>
+        <em class="gold" style="font-style:italic;" data-i18n="ct_h2">Your Revenue.</em>
+      </h2>
+      <p class="cta-p" data-i18n="ct_p">Free 30-minute strategy call. We'll show you live how your bot would look and work — no obligation, no sales pressure.</p>
+      <div class="cta-row">
+        <input type="text" class="cta-inp" id="ctaInp" placeholder="WhatsApp or Email" data-i18n-ph="ct_ph">
+        <button class="btn-g" onclick="ctaSub()" data-i18n="ct_btn">Book Free Call →</button>
+      </div>
+      <p class="cta-note" data-i18n="ct_note">No spam. Response within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo">Ai<b>Wakeel</b> Agency</div>
+      <p class="ft-desc" data-i18n="fd">AI-powered sales systems for Real Estate and Beauty. Arabic, English & Turkish. Built for results.</p>
+    </div>
+    <div class="ft-col">
+      <h4 data-i18n="fc1">Services</h4>
+      <a href="#niches" data-i18n="fl1">Real Estate Bot</a>
+      <a href="#niches" data-i18n="fl2">Beauty Bot</a>
+      <a href="#price"  data-i18n="fl3">Pricing</a>
+    </div>
+    <div class="ft-col">
+      <h4 data-i18n="fc2">Company</h4>
+      <a href="#why"     data-i18n="fl4">How It Works</a>
+      <a href="#results" data-i18n="fl5">Results</a>
+      <a href="#faq"     data-i18n="fl6">FAQ</a>
+    </div>
+    <div class="ft-col">
+      <h4 data-i18n="fc3">Contact</h4>
+      <a href="mailto:hello@aiwakeel.ai">hello@aiwakeel.ai</a>
+      <a href="#" data-i18n="fl7">WhatsApp</a>
+      <a href="#" data-i18n="fl8">Instagram</a>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 AiWakeel Agency</p>
+    <div class="ft-legal">
+      <a href="#" data-i18n="fleg1">Imprint</a>
+      <a href="#" data-i18n="fleg2">Privacy</a>
+      <a href="#" data-i18n="fleg3">Terms</a>
+    </div>
+  </div>
+  <p class="ft-disc" data-i18n="fdisc">AiWakeel Agency builds AI automation tools for businesses. Results may vary. All testimonials represent individual client experiences.</p>
+</footer>
+
+<div id="waModal">
+  <div class="wa-box">
+    <div class="wa-header">
+      <div class="wa-av">🏡</div>
+      <div>
+        <div class="wa-hname" data-i18n="wa_name">Max — AI Sales Agent</div>
+        <div class="wa-hstat"><div class="wa-online"></div><span data-i18n="wa_stat">Online</span></div>
+      </div>
+      <button class="wa-close" onclick="closeWA()">×</button>
+    </div>
+    <div class="wa-msgs" id="waMsgs"></div>
+    <div class="wa-opts" id="waOpts"></div>
+    <div class="wa-inp-row">
+      <input type="text" class="wa-inp" id="waInp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')waSend()">
+      <button class="wa-send" onclick="waSend()">➤</button>
+    </div>
+  </div>
+</div>
+
+<button class="wa-fab" onclick="openWA()" title="Try WhatsApp Demo">
+  💬
+  <span class="wa-fab-label" data-i18n="fab_l">Try Demo</span>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ══════════════════════════════
+//  TRANSLATIONS
+// ══════════════════════════════
+const TX = {
+en:{
+  n_why:'How It Works',n_ni:'Industries',n_pr:'Pricing',n_fq:'FAQ',n_cta:'Free Demo',
+  h_ey:'AI Sales Bots · Real Estate · Beauty',
+  h1a:'Your Bot',h1b:'Sells.',h1c:'While You Sleep.',
+  h_p:'We build <strong>AI sales agents</strong> that qualify leads, book appointments and follow up automatically — in English, Arabic & Turkish. 24 hours a day.',
+  h_b1:'Try WhatsApp Demo →',h_b2:'How It Works',
+  p1:'More Deals',p2:'Always On',p3:'Less Effort',sc:'Scroll down',
+  m1:'WhatsApp Integration',m2:'Lead Qualification',m3:'Appointment Booking',m4:'Follow-Up Automation',m5:'Arabic · English · Turkish',m6:'Real Estate',m7:'Beauty & Clinics',m8:'CRM Integration',
+  ni_tag:'Industries',ni_h:'Two Niches.\nMaximum Impact.',ni_p:'We focus on the two highest-ROI industries for Arabic-speaking markets in Europe and the Gulf.',
+  nb1:'⭐ Highest ROI',
+  nc1_t:'Real Estate',nc1_d:'Arabic and international property agents in Germany, Austria and Switzerland lose deals every day to slow response times. Our bot replies in under 1 second, qualifies buyers and books viewings — while you focus on closing.',
+  nc1_1:'Instant lead qualification — budget, location, financing, timeline',nc1_2:'Property matching and presentation',nc1_3:'Viewing appointments booked into your calendar',nc1_4:'Automatic follow-up after 1, 3 and 7 days',nc1_5:'Arabic, English & Turkish — native',
+  nc1_r:'💰 Result: 3× more viewings · 2× more closed deals',
+  nc2_t:'Beauty & Aesthetic Clinics',nc2_d:'Botox, fillers, hair transplants, laser — your clients ask at midnight. Our bot books the appointment, explains treatments and upsells. Automatically.',
+  nc2_1:'Treatment explanations and transparent pricing',nc2_2:'Booking around the clock',nc2_3:'Intelligent upselling',nc2_4:'Pre-appointment reminders',nc2_5:'Post-treatment review collection',
+  nc2_r:'💰 Result: 40% more bookings · Fewer no-shows',
+  w_tag:'The Process',w_h:'From First Message\nto Closed Deal',w_p:'Six automated steps that turn cold contacts into qualified, booked clients.',
+  s1t:'Lead Arrives',s1d:'WhatsApp, Instagram or your website — the bot responds in under 1 second, 24/7, in the visitor\'s language.',
+  s2t:'Qualification',s2d:'Budget, location, intent, timeline — extracted automatically. Serious buyers flagged. Time-wasters filtered.',
+  s3t:'Matching',s3d:'The right property or treatment is presented. Questions answered. Trust built. Automatically.',
+  s4t:'Appointment Booking',s4d:'Direct calendar integration. No back-and-forth. Confirmed meetings only.',
+  s5t:'Automated Follow-Up',s5d:'After 1, 3 and 7 days the bot follows up. This is where most deals are won.',
+  s6t:'Handover to You',s6d:'Only qualified, interested leads reach you — with full profile, budget and intent score.',
+  pr_tag:'Investment',pr_h:'Transparent,\nHonest Pricing',pr_p:'One-time setup fee + monthly maintenance. No hidden costs. No long contracts.',
+  pc1_tier:'🟢 Starter',pc1_mo:'+ <strong>199€</strong>/month maintenance',pc1_d:'For small businesses ready to automate their first customer touchpoint.',
+  pc1_1:'Website chatbot',pc1_2:'FAQ & appointment booking',pc1_3:'1 language',pc1_4:'Email support',pc1_5:'Live in 5 days',pc1_btn:'Get Started',
+  pc2_b:'⚡ Most Popular',pc2_tier:'🔵 Professional',pc2_mo:'+ <strong>299€</strong>/month maintenance',pc2_d:'The complete sales funnel. Qualification, booking, follow-up.',
+  pc2_1:'Website + WhatsApp bot',pc2_2:'Full lead qualification flow',pc2_3:'Calendar booking + sync',pc2_4:'Follow-up (1 / 3 / 7 days)',pc2_5:'3 languages (EN / AR / TR)',pc2_6:'Monthly performance report',pc2_7:'Live in 7 days',pc2_btn:'Start Now →',
+  pc3_tier:'🔴 Enterprise',pc3_mo:'+ <strong>499€</strong>/month maintenance',pc3_d:'Full AI revenue system with CRM, voice and custom branding.',
+  pc3_1:'Everything in Professional',pc3_2:'CRM integration (HubSpot / Pipedrive)',pc3_3:'Voice message bot',pc3_4:'Instagram DM automation',pc3_5:'Custom AI persona & branding',pc3_6:'Dedicated account manager',pc3_btn:'Contact Us',
+  pr_note:'All prices exclude applicable VAT. Cancel your monthly subscription at any time.',
+  te_tag:'Results',te_h:'What Our Clients Say',
+  t1q:'"Before, I was losing leads because I couldn\'t respond fast enough. Now the bot books the viewing appointment before I even wake up."',t1r:'Real Estate Agent, Frankfurt',t1s:'+3 closed deals in the first month',
+  t2q:'"My clients write at midnight on WhatsApp. The bot replies instantly, explains the treatments and books the appointment. Perfect."',t2r:'Beauty Studio, Berlin',t2s:'40% more bookings · 0% extra effort',
+  t3q:'"The follow-up system is pure gold. Clients who never responded came back after 7 days and signed."',t3r:'Law Firm, Munich',t3s:'30% more consultations booked',
+  fq_tag:'Questions',fq_h:'Frequently Asked\nQuestions',
+  f1q:'How long does setup take?',f1a:'Starter bots go live in 5 business days. Professional and Enterprise take 7–10 days.',
+  f2q:'Do I need technical knowledge?',f2a:'None at all. We handle everything. You receive a simple guide and direct WhatsApp support.',
+  f3q:'Does it work on WhatsApp?',f3a:'Yes — from Professional tier we integrate WhatsApp Business API. #1 channel for Arabic and Turkish-speaking clients.',
+  f4q:"What if the bot doesn't know the answer?",f4a:'The bot immediately offers to connect the client directly with you. No client ever goes unanswered.',
+  f5q:'What does the monthly fee cover?',f5a:'Hosting, monthly optimizations, technical support, and platform updates.',
+  f6q:'Is Arabic dialect handled correctly?',f6a:'Yes. Gulf, Egyptian and Levantine dialects, Turkish and English — all native. RTL built in.',
+  ct_ey:'Limited Availability · 2 Spots This Month',ct_h1:'Your Agent.',ct_h2:'Your Revenue.',
+  ct_p:'Free 30-minute strategy call. We\'ll show you live how your bot would look and work — no obligation.',
+  ct_ph:'WhatsApp or Email',ct_btn:'Book Free Call →',ct_note:'No spam. Response within 24 hours.',
+  fd:'AI-powered sales systems for Real Estate and Beauty. Arabic, English & Turkish.',
+  fc1:'Services',fl1:'Real Estate Bot',fl2:'Beauty Bot',fl3:'Pricing',
+  fc2:'Company',fl4:'How It Works',fl5:'Results',fl6:'FAQ',
+  fc3:'Contact',fl7:'WhatsApp',fl8:'Instagram',
+  fleg1:'Imprint',fleg2:'Privacy',fleg3:'Terms',
+  fdisc:'AiWakeel Agency builds AI automation tools for businesses. Results may vary.',
+  wa_name:'Max — AI Sales Agent',wa_stat:'Online',fab_l:'Try Demo',
+  wa_flow:[
+    {b:"Hello! 👋 I'm Max, your AI sales assistant.\n\nWhat are you looking for today?",o:['🏡 Real Estate','✨ Beauty Treatment','📋 General Info']},
+    {b:"Great! Are you looking to buy a property or searching for an investment opportunity?",o:['🏠 Buy to live in','💰 Investment','🔄 Sell / Exchange','❓ Just browsing']},
+    {b:"Perfect. What's your approximate budget?",o:['Under €300k','€300k – €500k','€500k – €800k','Over €800k']},
+    {b:"And which city or region are you looking in?",o:['Frankfurt','Berlin','Munich','Dubai / Gulf','Flexible']},
+    {b:"Excellent! 🎯 I have some matching properties.\n\nShall I book a **free viewing appointment** for you?",o:['Yes — book a viewing!','Show properties first']},
+    {b:"📅 Perfect! Our agent will contact you within 2 hours to confirm your appointment.\n\n✅ You've been registered as a **qualified buyer** — priority service guaranteed.\n\nYou'll receive property details on WhatsApp shortly.",o:['Start over 🔄']},
+  ],
+  wa_beauty:[
+    {b:"✨ Welcome! I'm your Beauty & Aesthetic Consultant.\n\nWhat are you interested in?",o:['💉 Botox / Fillers','💇 Hair Transplant','⚡ Laser Treatment','💅 Other Treatment']},
+    {b:"Great choice! Have you had this treatment before?",o:['Yes, experienced','First time — need info','Want a consultation first']},
+    {b:"Our consultation includes:\n✅ Personalized assessment\n✅ Transparent pricing\n✅ No commitment\n\nWhen would suit you?",o:['This week','Next week','Flexible — surprise me']},
+    {b:"Perfect! We also offer **exclusive combinations** that many clients love:\n\n🌟 Botox + Filler Combo — save 15%\n🌟 Hair + PRP Treatment — best results\n\nInterested in a package?",o:['Yes, tell me more','Just the basic treatment']},
+    {b:"📅 Your consultation is almost booked!\n\nMay I have your preferred contact method?",o:['Call me','WhatsApp me','I\'ll call you']},
+    {b:"✅ Perfect! Your consultation has been reserved.\n\nOur specialist will contact you within 2 hours to confirm your appointment.\n\n💌 You'll also receive a special welcome offer in your WhatsApp!",o:['Start over 🔄']},
+  ]
+},
+ar:{
+  n_why:'كيف يعمل',n_ni:'القطاعات',n_pr:'الأسعار',n_fq:'الأسئلة الشائعة',n_cta:'عرض مجاني',
+  h_ey:'بوتات مبيعات ذكية · عقارات · تجميل',
+  h1a:'بوتك',h1b:'يبيع.',h1c:'وأنت نائم.',
+  h_p:'نبني <strong>وكلاء مبيعات ذكية</strong> يؤهلون العملاء ويحجزون المواعيد ويتابعون تلقائياً — بالعربية والإنجليزية والتركية. على مدار الساعة.',
+  h_b1:'جرّب ديمو واتساب ←',h_b2:'كيف يعمل',
+  p1:'صفقات أكثر',p2:'متاح دائماً',p3:'جهد أقل',sc:'مرر للأسفل',
+  m1:'تكامل واتساب',m2:'تأهيل العملاء',m3:'حجز المواعيد',m4:'متابعة آلية',m5:'عربي · إنجليزي · تركي',m6:'عقارات',m7:'تجميل وعيادات',m8:'تكامل CRM',
+  ni_tag:'القطاعات',ni_h:'نيشتان.\nتأثير أقصى.',ni_p:'نركز على أعلى قطاعين من حيث العائد في الأسواق الناطقة بالعربية في أوروبا والخليج.',
+  nb1:'⭐ أعلى عائد',
+  nc1_t:'العقارات',nc1_d:'وكلاء العقارات العرب والدوليون في ألمانيا والنمسا وسويسرا يخسرون صفقات يومياً بسبب بطء الرد. بوتنا يرد في أقل من ثانية.',
+  nc1_1:'تأهيل فوري — الميزانية والموقع والتمويل والجدول',nc1_2:'مطابقة العقارات والعرض',nc1_3:'مواعيد المعاينة تُحجز في تقويمك',nc1_4:'متابعة آلية بعد 1 و3 و7 أيام',nc1_5:'عربي وإنجليزي وتركي — دعم أصلي',
+  nc1_r:'💰 النتيجة: 3× معاينات · 2× صفقات مغلقة',
+  nc2_t:'التجميل والعيادات الجمالية',nc2_d:'البوتوكس والفيلر وزراعة الشعر والليزر — عملاؤك يسألون في منتصف الليل. بوتنا يحجز الموعد ويشرح العلاجات ويبيع إضافياً. تلقائياً.',
+  nc2_1:'شرح العلاجات وأسعار شفافة',nc2_2:'حجز على مدار الساعة',nc2_3:'بيع إضافي ذكي',nc2_4:'تذكيرات قبل الموعد',nc2_5:'طلب تقييمات بعد العلاج',
+  nc2_r:'💰 النتيجة: 40% حجوزات أكثر · غيابات أقل',
+  w_tag:'العملية',w_h:'من أول رسالة\nإلى إغلاق الصفقة',w_p:'ست خطوات آلية تحول المجهولين إلى عملاء مؤهلين محجوزين.',
+  s1t:'يصل العميل',s1d:'واتساب أو إنستغرام أو موقعك — البوت يرد في أقل من ثانية، طوال اليوم.',
+  s2t:'التأهيل',s2d:'الميزانية والموقع والنية والجدول — كل شيء يُستخرج تلقائياً.',
+  s3t:'المطابقة',s3d:'العقار أو العلاج المناسب يُقدَّم. الأسئلة تُجاب. الثقة تُبنى.',
+  s4t:'حجز المواعيد',s4d:'تكامل مباشر مع التقويم. مواعيد مؤكدة فقط.',
+  s5t:'متابعة آلية',s5d:'بعد 1 و3 و7 أيام يتابع البوت. هنا تُكسب معظم الصفقات.',
+  s6t:'التسليم لك',s6d:'فقط العملاء المؤهلون يصلونك — مع كامل بياناتهم وميزانيتهم.',
+  pr_tag:'الاستثمار',pr_h:'أسعار شفافة\nوصادقة',pr_p:'رسوم إعداد لمرة واحدة + صيانة شهرية. لا تكاليف خفية.',
+  pc1_tier:'🟢 أساسي',pc1_mo:'+ <strong>199€</strong>/شهر صيانة',pc1_d:'للشركات الصغيرة الجاهزة لأتمتة أول نقطة تواصل مع العملاء.',
+  pc1_1:'بوت موقع',pc1_2:'FAQ وحجز المواعيد',pc1_3:'لغة واحدة',pc1_4:'دعم بريد إلكتروني',pc1_5:'نشط في 5 أيام',pc1_btn:'ابدأ الآن',
+  pc2_b:'⚡ الأكثر شعبية',pc2_tier:'🔵 احترافي',pc2_mo:'+ <strong>299€</strong>/شهر صيانة',pc2_d:'القمع الكامل للمبيعات. تأهيل وحجز ومتابعة.',
+  pc2_1:'موقع + بوت واتساب',pc2_2:'تأهيل كامل للعملاء',pc2_3:'حجز تقويم متزامن',pc2_4:'متابعة (1/3/7 أيام)',pc2_5:'3 لغات (EN/AR/TR)',pc2_6:'تقرير أداء شهري',pc2_7:'نشط في 7 أيام',pc2_btn:'ابدأ الآن ←',
+  pc3_tier:'🔴 مؤسسي',pc3_mo:'+ <strong>499€</strong>/شهر صيانة',pc3_d:'نظام إيرادات AI كامل مع CRM وصوت وعلامة تجارية مخصصة.',
+  pc3_1:'كل ما في الاحترافي',pc3_2:'تكامل CRM',pc3_3:'بوت رسائل صوتية',pc3_4:'أتمتة Instagram DM',pc3_5:'شخصية AI مخصصة',pc3_6:'مدير حساب مخصص',pc3_btn:'تواصل معنا',
+  pr_note:'الأسعار لا تشمل ضريبة القيمة المضافة. إلغاء الاشتراك الشهري في أي وقت.',
+  te_tag:'النتائج',te_h:'ما يقوله عملاؤنا',
+  t1q:'"كنت أخسر عملاء لأنني لا أستطيع الرد بسرعة. الآن البوت يحجز موعد المعاينة قبل أن أستيقظ."',t1r:'وكيل عقاري، فرانكفورت',t1s:'+3 صفقات في الشهر الأول',
+  t2q:'"عملائي يكتبون في منتصف الليل على واتساب. البوت يرد فوراً ويحجز الموعد. مثالي."',t2r:'صالون تجميل، برلين',t2s:'40% حجوزات أكثر · 0% جهد إضافي',
+  t3q:'"نظام المتابعة ذهب خالص. عملاء لم يردوا عادوا بعد 7 أيام ووقّعوا."',t3r:'مكتب محاماة، ميونخ',t3s:'30% استشارات أولية أكثر',
+  fq_tag:'الأسئلة',fq_h:'الأسئلة\nالشائعة',
+  f1q:'كم يستغرق الإعداد؟',f1a:'البوتات الأساسية تكون نشطة في 5 أيام عمل. الاحترافية والمؤسسية 7-10 أيام.',
+  f2q:'هل أحتاج معرفة تقنية؟',f2a:'لا على الإطلاق. نتولى كل شيء ونقدم دليلاً بسيطاً ودعماً مباشراً عبر واتساب.',
+  f3q:'هل يعمل على واتساب؟',f3a:'نعم. من الباقة الاحترافية نضيف واتساب Business API — القناة الأولى للعملاء الناطقين بالعربية.',
+  f4q:'ماذا إذا لم يعرف البوت الجواب؟',f4a:'يعرض فوراً التواصل المباشر معك. لا يُترك أي عميل بدون رد.',
+  f5q:'ما الذي يشمله الاشتراك الشهري؟',f5a:'الاستضافة والتحسينات الشهرية والدعم التقني والتحديثات.',
+  f6q:'هل يدعم العربية الدارجة بشكل صحيح؟',f6a:'نعم بالكامل. خليجي ومصري وشامي وتركي وإنجليزي — مع دعم RTL كامل.',
+  ct_ey:'أماكن محدودة · مقعدان هذا الشهر',ct_h1:'وكيلك.',ct_h2:'إيراداتك.',
+  ct_p:'مكالمة استراتيجية مجانية لمدة 30 دقيقة. سنريك مباشرة كيف سيبدو بوتك — بدون التزام.',
+  ct_ph:'واتساب أو بريد إلكتروني',ct_btn:'احجز مكالمة مجانية ←',ct_note:'لا رسائل مزعجة. رد خلال 24 ساعة.',
+  fd:'أنظمة مبيعات ذكية للعقارات والتجميل. عربي وإنجليزي وتركي.',
+  fc1:'الخدمات',fl1:'بوت العقارات',fl2:'بوت التجميل',fl3:'الأسعار',
+  fc2:'الشركة',fl4:'كيف يعمل',fl5:'النتائج',fl6:'الأسئلة الشائعة',
+  fc3:'تواصل',fl7:'واتساب',fl8:'إنستغرام',
+  fleg1:'البيانات القانونية',fleg2:'الخصوصية',fleg3:'الشروط',
+  fdisc:'AiWakeel Agency تبني أدوات أتمتة بالذكاء الاصطناعي. النتائج قد تختلف.',
+  wa_name:'ماكس — وكيل مبيعات ذكي',wa_stat:'متصل',fab_l:'جرّب الديمو',
+  wa_flow:[
+    {b:"مرحباً! 👋 أنا ماكس، مساعد المبيعات الذكي.\n\nماذا تبحث عنه اليوم؟",o:['🏡 عقارات','✨ علاج تجميلي','📋 معلومات عامة']},
+    {b:"رائع! هل تبحث عن عقار للسكن أم للاستثمار؟",o:['🏠 للسكن','💰 للاستثمار','🔄 بيع أو تبادل','❓ للاستفسار فقط']},
+    {b:"ما هي ميزانيتك التقريبية؟",o:['أقل من 300,000€','300k – 500k€','500k – 800k€','أكثر من 800,000€']},
+    {b:"في أي مدينة أو منطقة تبحث؟",o:['فرانكفورت','برلين','ميونخ','دبي / الخليج','مرن']},
+    {b:"ممتاز! 🎯 لدي عقارات مناسبة لك.\n\nهل تريد حجز **معاينة مجانية**؟",o:['نعم — احجز معاينة!','اعرض العقارات أولاً']},
+    {b:"📅 وكيلنا سيتواصل معك خلال ساعتين.\n\n✅ تم تسجيلك كمشترٍ مؤهل — خدمة أولوية مضمونة.\n\nستصل تفاصيل العقارات على واتساب قريباً.",o:['ابدأ من جديد 🔄']},
+  ],
+  wa_beauty:[
+    {b:"✨ أهلاً! أنا مستشارك في التجميل والجماليات.\n\nبماذا تهتم؟",o:['💉 بوتوكس / فيلر','💇 زراعة الشعر','⚡ علاج بالليزر','💅 علاج آخر']},
+    {b:"اختيار رائع! هل سبق لك إجراء هذا العلاج؟",o:['نعم، لدي تجربة','أول مرة — أريد معلومات','أريد استشارة أولاً']},
+    {b:"الاستشارة تشمل:\n✅ تقييم شخصي\n✅ أسعار شفافة\n✅ بدون التزام\n\nمتى يناسبك؟",o:['هذا الأسبوع','الأسبوع القادم','مرن — فاجئني']},
+    {b:"🌟 يجمع كثير من العملاء بين علاجين للحصول على نتائج أفضل:\n\n🌟 بوتوكس + فيلر — وفر 15%\n🌟 زراعة شعر + PRP — أفضل نتيجة\n\nهل تهتم بباقة مجمعة؟",o:['نعم، أخبرني أكثر','العلاج الأساسي فقط']},
+    {b:"📅 حجزك في الطريق!\n\nما هي طريقة التواصل المفضلة لديك؟",o:['اتصل بي','واتساب مني','سأتصل أنا']},
+    {b:"✅ تمّ! استشارتك محجوزة.\n\nسيتواصل معك متخصصنا خلال ساعتين.\n\n💌 ستحصل أيضاً على عرض ترحيبي خاص على واتساب!",o:['ابدأ من جديد 🔄']},
+  ]
+},
+tr:{
+  n_why:'Nasıl Çalışır',n_ni:'Sektörler',n_pr:'Fiyatlar',n_fq:'SSS',n_cta:'Ücretsiz Demo',
+  h_ey:'AI Satış Botları · Emlak · Güzellik',
+  h1a:'Botunuz',h1b:'Satar.',h1c:'Siz Uyurken.',
+  h_p:'Potansiyel müşterileri filtreleyen, randevu alan ve otomatik takip yapan <strong>AI satış temsilcileri</strong> inşa ediyoruz — Türkçe, Arapça ve İngilizce. Günde 24 saat.',
+  h_b1:'WhatsApp Demo Dene →',h_b2:'Nasıl Çalışır',
+  p1:'Daha Fazla Anlaşma',p2:'7/24 Aktif',p3:'Daha Az Çaba',sc:'Aşağı kaydır',
+  m1:'WhatsApp Entegrasyonu',m2:'Müşteri Filtreleme',m3:'Randevu Alma',m4:'Otomatik Takip',m5:'Arapça · İngilizce · Türkçe',m6:'Emlak',m7:'Güzellik & Klinikler',m8:'CRM Entegrasyonu',
+  ni_tag:'Sektörler',ni_h:'İki Niş.\nMaksimum Etki.',ni_p:'Avrupa ve Körfez\'deki Arapça konuşan pazarlar için en yüksek ROI\'ye sahip iki sektöre odaklanıyoruz.',
+  nb1:'⭐ En Yüksek ROI',
+  nc1_t:'Emlak',nc1_d:'Almanya, Avusturya ve İsviçre\'deki Arapça konuşan ve uluslararası emlak temsilcileri yavaş yanıt nedeniyle her gün anlaşma kaybediyor. Botumuz 1 saniyeden kısa sürede yanıtlar.',
+  nc1_1:'Anlık filtreleme — bütçe, konum, finansman, zaman',nc1_2:'Mülk eşleştirme ve sunum',nc1_3:'Gösterim randevuları takviminize eklenir',nc1_4:'1, 3 ve 7 gün sonra otomatik takip',nc1_5:'Arapça, İngilizce ve Türkçe — yerli destek',
+  nc1_r:'💰 Sonuç: 3× daha fazla gösterim · 2× daha fazla kapanan anlaşma',
+  nc2_t:'Güzellik & Estetik Klinikler',nc2_d:'Botoks, dolgular, saç ekimi, lazer — müşterileriniz gece yarısı soruyor. Botumuz randevuyu alır, tedavileri açıklar ve ek satış yapar. Otomatik olarak.',
+  nc2_1:'Tedavi açıklamaları ve şeffaf fiyatlandırma',nc2_2:'7/24 rezervasyon',nc2_3:'Akıllı ek satış',nc2_4:'Randevu öncesi hatırlatıcılar',nc2_5:'Tedavi sonrası değerlendirme toplama',
+  nc2_r:'💰 Sonuç: %40 daha fazla rezervasyon · Daha az gelmeme',
+  w_tag:'Süreç',w_h:'İlk Mesajdan\nKapalı Anlaşmaya',w_p:'Soğuk kişileri nitelikli, rezervasyonlu müşterilere dönüştüren altı otomatik adım.',
+  s1t:'Müşteri Geliyor',s1d:'WhatsApp, Instagram veya web siteniz — bot 1 saniyeden kısa sürede yanıtlar, 7/24.',
+  s2t:'Filtreleme',s2d:'Bütçe, konum, niyet, zaman dilimi — otomatik olarak çıkarılır.',
+  s3t:'Eşleştirme',s3d:'Doğru mülk veya tedavi sunulur. Sorular yanıtlanır. Güven oluşturulur.',
+  s4t:'Randevu Alma',s4d:'Doğrudan takvim entegrasyonu. Onaylı toplantılar.',
+  s5t:'Otomatik Takip',s5d:'1, 3 ve 7 gün sonra bot takip eder. Çoğu anlaşma burada kazanılır.',
+  s6t:'Size Teslim',s6d:'Sadece nitelikli müşteriler size ulaşır — tam profilleri ve bütçeleriyle.',
+  pr_tag:'Yatırım',pr_h:'Şeffaf,\nDürüst Fiyatlar',pr_p:'Tek seferlik kurulum + aylık bakım. Gizli maliyet yok.',
+  pc1_tier:'🟢 Başlangıç',pc1_mo:'+ <strong>199€</strong>/ay bakım',pc1_d:'İlk müşteri temas noktasını otomatikleştirmeye hazır küçük işletmeler için.',
+  pc1_1:'Web sitesi chatbotu',pc1_2:'SSS ve randevu alma',pc1_3:'1 dil',pc1_4:'E-posta desteği',pc1_5:'5 günde yayında',pc1_btn:'Başlayın',
+  pc2_b:'⚡ En Popüler',pc2_tier:'🔵 Profesyonel',pc2_mo:'+ <strong>299€</strong>/ay bakım',pc2_d:'Tam satış hunisi. Filtreleme, rezervasyon, takip.',
+  pc2_1:'Web sitesi + WhatsApp botu',pc2_2:'Tam filtreleme akışı',pc2_3:'Takvim rezervasyonu',pc2_4:'Takip (1/3/7 gün)',pc2_5:'3 dil (EN/AR/TR)',pc2_6:'Aylık performans raporu',pc2_7:'7 günde yayında',pc2_btn:'Şimdi Başlayın →',
+  pc3_tier:'🔴 Kurumsal',pc3_mo:'+ <strong>499€</strong>/ay bakım',pc3_d:'CRM, ses ve özel markayla tam AI gelir sistemi.',
+  pc3_1:'Profesyoneldeki her şey',pc3_2:'CRM entegrasyonu',pc3_3:'Sesli mesaj botu',pc3_4:'Instagram DM otomasyonu',pc3_5:'Özel AI kişiliği',pc3_6:'Özel hesap yöneticisi',pc3_btn:'İletişime Geçin',
+  pr_note:'Tüm fiyatlar KDV hariçtir. Aylık aboneliğinizi istediğiniz zaman iptal edin.',
+  te_tag:'Sonuçlar',te_h:'Müşterilerimiz\nNe Diyor',
+  t1q:'"Önce, hızlı yanıt veremediğim için müşteri kaybediyordum. Şimdi bot gösterim randevusunu ben kalkmadan alıyor."',t1r:'Emlak Danışmanı, Frankfurt',t1s:'İlk ayda +3 kapalı anlaşma',
+  t2q:'"Müşterilerim gece yarısı WhatsApp\'ta yazıyor. Bot anında yanıtlıyor ve randevuyu alıyor. Mükemmel."',t2r:'Güzellik Salonu, Berlin',t2s:'%40 daha fazla rezervasyon · 0% ek çaba',
+  t3q:'"Takip sistemi tam anlamıyla altın. Hiç yanıt vermeyen müşteriler 7 gün sonra geri döndü ve imzaladı."',t3r:'Hukuk Bürosu, Münih',t3s:'%30 daha fazla ilk danışma',
+  fq_tag:'Sorular',fq_h:'Sık Sorulan\nSorular',
+  f1q:'Kurulum ne kadar sürer?',f1a:'Başlangıç botları 5 iş günü içinde yayında. Profesyonel ve Kurumsal 7-10 gün.',
+  f2q:'Teknik bilgiye ihtiyacım var mı?',f2a:'Hayır. Her şeyi biz hallederiz. Basit bir rehber ve WhatsApp desteği alırsınız.',
+  f3q:'WhatsApp\'ta gerçekten çalışıyor mu?',f3a:'Evet. Profesyonel paketten itibaren WhatsApp Business API entegrasyonu yapıyoruz.',
+  f4q:'Bot cevabı bilmiyorsa ne olur?',f4a:'Anında sizi doğrudan bağlamayı teklif eder. Hiçbir müşteri yanıtsız kalmaz.',
+  f5q:'Aylık ücret tam olarak ne kapsıyor?',f5a:'Hosting, optimizasyonlar, teknik destek ve platform güncellemeleri.',
+  f6q:'Arapça lehçe doğru işleniyor mu?',f6a:'Evet. Körfez, Mısır, Levant lehçeleri ve Türkçe — hepsi yerli. RTL dahil.',
+  ct_ey:'Sınırlı Kapasite · Bu Ay 2 Yer',ct_h1:'Temsilciniz.',ct_h2:'Geliriniz.',
+  ct_p:'Ücretsiz 30 dakikalık strateji görüşmesi. Botunuzun nasıl çalışacağını canlı göstereceğiz.',
+  ct_ph:'WhatsApp veya E-posta',ct_btn:'Ücretsiz Görüşme →',ct_note:'Spam yok. 24 saat içinde yanıt.',
+  fd:'Emlak ve Güzellik için AI satış sistemleri. Arapça, İngilizce ve Türkçe.',
+  fc1:'Hizmetler',fl1:'Emlak Botu',fl2:'Güzellik Botu',fl3:'Fiyatlar',
+  fc2:'Şirket',fl4:'Nasıl Çalışır',fl5:'Sonuçlar',fl6:'SSS',
+  fc3:'İletişim',fl7:'WhatsApp',fl8:'Instagram',
+  fleg1:'Künye',fleg2:'Gizlilik',fleg3:'Şartlar',
+  fdisc:'AiWakeel Agency işletmeler için AI otomasyon araçları inşa eder.',
+  wa_name:'Max — AI Satış Temsilcisi',wa_stat:'Çevrimiçi',fab_l:'Demo Dene',
+  wa_flow:[
+    {b:"Merhaba! 👋 Ben Max, AI satış asistanınızım.\n\nBugün ne arıyorsunuz?",o:['🏡 Emlak','✨ Güzellik Tedavisi','📋 Genel Bilgi']},
+    {b:"Harika! Yaşamak için mi yoksa yatırım için mi mülk arıyorsunuz?",o:['🏠 Oturmak için','💰 Yatırım','🔄 Satış / Takas','❓ Sadece bilgi']},
+    {b:"Yaklaşık bütçeniz nedir?",o:['300.000€ altı','300k – 500k€','500k – 800k€','800.000€ üzeri']},
+    {b:"Hangi şehir veya bölgede arıyorsunuz?",o:['Frankfurt','Berlin','Münih','Dubai / Körfez','Esnek']},
+    {b:"Mükemmel! 🎯 Uygun mülklerim var.\n\n**Ücretsiz bir gösterim** ayarlayalım mı?",o:['Evet — gösterim ayarla!','Önce mülkleri göster']},
+    {b:"📅 Temsilcimiz 2 saat içinde sizinle iletişime geçecek.\n\n✅ Nitelikli alıcı olarak işaretlendiniz — öncelikli hizmet garantisi.\n\nMülk detayları WhatsApp\'ta gönderilecek.",o:['Yeniden başlat 🔄']},
+  ],
+  wa_beauty:[
+    {b:"✨ Hoş geldiniz! Güzellik & Estetik Danışmanınızım.\n\nNe ile ilgileniyorsunuz?",o:['💉 Botoks / Dolgu','💇 Saç Ekimi','⚡ Lazer Tedavisi','💅 Diğer Tedavi']},
+    {b:"Harika seçim! Daha önce bu tedaviyi yaptırdınız mı?",o:['Evet, deneyimliyim','İlk kez — bilgi istiyorum','Önce danışma istiyorum']},
+    {b:"Danışmamız içerir:\n✅ Kişisel değerlendirme\n✅ Şeffaf fiyatlandırma\n✅ Taahhüt yok\n\nNe zaman uygun olur?",o:['Bu hafta','Gelecek hafta','Esnek — sürpriz yap']},
+    {b:"🌟 Birçok müşteri daha iyi sonuçlar için iki tedaviyi birleştiriyor:\n\n🌟 Botoks + Dolgu Kombinasyonu — %15 tasarruf\n🌟 Saç Ekimi + PRP — en iyi sonuç\n\nPaket ilginizi çeker mi?",o:['Evet, daha fazla anlat','Sadece temel tedavi']},
+    {b:"📅 Randevunuz neredeyse hazır!\n\nTercih ettiğiniz iletişim yöntemi nedir?",o:['Beni arayın','WhatsApp\'tan yazın','Ben ararım']},
+    {b:"✅ Harika! Danışmanız rezerve edildi.\n\nUzmanımız 2 saat içinde iletişime geçecek.\n\n💌 WhatsApp\'ınıza özel bir hoşgeldin teklifi de gelecek!",o:['Yeniden başlat 🔄']},
+  ]
+}
+};
+
+// ══════════════════════════════
+//  I18N
+// ══════════════════════════════
+let CL = 'en';
+function L(lang) {
+  CL = lang;
+  document.body.classList.toggle('rtl', lang==='ar');
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  const t = TX[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(t[k]!=null) el.tagName==='INPUT'? el.placeholder=t[k] : el.innerHTML=t[k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k=el.dataset.i18nPh; if(t[k]) el.placeholder=t[k];
+  });
+  document.getElementById('ctaInp').placeholder = t.ct_ph;
+  // reset WA chat
+  if(waActive) resetWA();
+}
+
+// ══════════════════════════════
+//  NAV / SCROLL
+// ══════════════════════════════
+function scroll2(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+  closeMob();
+}
+function toggleMob(){document.getElementById('mob').classList.toggle('open');}
+function closeMob(){document.getElementById('mob').classList.remove('open');}
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>20));
+
+// ══════════════════════════════
+//  FAQ
+// ══════════════════════════════
+document.querySelectorAll('.fq').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const b=btn.nextElementSibling,o=btn.classList.contains('on');
+    document.querySelectorAll('.fq').forEach(x=>{x.classList.remove('on');x.nextElementSibling.classList.remove('on');});
+    if(!o){btn.classList.add('on');b.classList.add('on');}
+  });
+});
+
+// ══════════════════════════════
+//  SCROLL REVEAL
+// ══════════════════════════════
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:0.08});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// ══════════════════════════════
+//  CTA
+// ══════════════════════════════
+function ctaSub(){
+  const v=document.getElementById('ctaInp').value.trim();
+  if(!v){document.getElementById('ctaInp').focus();return;}
+  document.getElementById('ctaInp').value='';
+  const m={en:'✅ Thank you! We\'ll be in touch within 24 hours.',ar:'✅ شكراً! سنتواصل معك خلال 24 ساعة.',tr:'✅ Teşekkürler! 24 saat içinde iletişime geçeceğiz.'};
+  alert(m[CL]);
+}
+
+// ══════════════════════════════
+//  WHATSAPP DEMO BOT
+// ══════════════════════════════
+let waStep=0, waMode='flow', waActive=false, waBusy=false;
+
+function openWA(){
+  document.getElementById('waModal').classList.add('open');
+  waActive=true;
+  if(document.getElementById('waMsgs').children.length===0) startWA();
+}
+function closeWA(){document.getElementById('waModal').classList.remove('open');}
+
+function addWA(role,text){
+  const c=document.getElementById('waMsgs');
+  const d=document.createElement('div');d.className='wm '+role;
+  const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML=text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    +'<div class="wm-time">'+now+(role==='user'?' <span class="wm-check">✓✓</span>':'')+'</div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+
+function showWATyping(){
+  const c=document.getElementById('waMsgs');
+  const d=document.createElement('div');d.className='wm-typing';d.id='waTyp';
+  d.innerHTML='<div class="wm bot"><span class="td"></span><span class="td"></span><span class="td"></span></div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function removeWATyping(){document.getElementById('waTyp')?.remove();}
+
+function showWAOpts(opts){
+  const c=document.getElementById('waOpts');c.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='wo';b.textContent=o;
+    b.onclick=()=>{
+      const t=TX[CL];
+      if(o.includes('🔄')||o.includes('Yeniden')||o.includes('ابدأ')||o.includes('Start')){resetWA();return;}
+      c.innerHTML='';
+      addWA('user',o);
+      // detect mode switch
+      const flow=t.wa_flow;
+      if(waStep===0){
+        if(o.includes('✨')||o.includes('Beauty')||o.includes('Güzellik')||o.includes('تجميل')){
+          waMode='beauty';waStep=0;
+        } else { waMode='flow';waStep=1; }
+        setTimeout(nextWAStep,700+Math.random()*400);
+        return;
+      }
+      waStep++;setTimeout(nextWAStep,700+Math.random()*400);
+    };
+    c.appendChild(b);
+  });
+}
+
+function nextWAStep(){
+  const t=TX[CL];
+  const flow=waMode==='beauty'?t.wa_beauty:t.wa_flow;
+  if(waStep>=flow.length)return;
+  showWATyping();
+  setTimeout(()=>{
+    removeWATyping();
+    addWA('bot',flow[waStep].b);
+    setTimeout(()=>showWAOpts(flow[waStep].o),200);
+  },900+Math.random()*700);
+}
+
+function startWA(){
+  waStep=0;waMode='flow';
+  showWATyping();
+  setTimeout(()=>{
+    removeWATyping();
+    const f=TX[CL].wa_flow;
+    addWA('bot',f[0].b);
+    setTimeout(()=>showWAOpts(f[0].o),200);
+  },1000);
+}
+
+function resetWA(){
+  document.getElementById('waMsgs').innerHTML='';
+  document.getElementById('waOpts').innerHTML='';
+  waStep=0;waMode='flow';
+  setTimeout(startWA,300);
+}
+
+function waSend(){
+  const inp=document.getElementById('waInp');
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';
+  document.getElementById('waOpts').innerHTML='';
+  addWA('user',text);
+  waStep++;setTimeout(nextWAStep,700);
+}
+
+// Close modal on backdrop click
+document.getElementById('waModal').addEventListener('click',function(e){
+  if(e.target===this)closeWA();
+});
+
+// ══════════════════════════════
+//  3D ROBOT
+// ══════════════════════════════
+(function() {
+  const cont=document.getElementById('robotCanvas');
+  if(!cont||typeof THREE==='undefined')return;
+  const W=()=>cont.clientWidth,H=()=>cont.clientHeight;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(40,W()/H(),0.1,100);
+  cam.position.set(0,0.5,7.2);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setSize(W(),H());renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+  cont.appendChild(renderer.domElement);
+
+  const gld=new THREE.MeshStandardMaterial({color:0xC9A84C,metalness:0.97,roughness:0.07});
+  const drk=new THREE.MeshStandardMaterial({color:0x161616,metalness:0.88,roughness:0.18});
+  const drk2=new THREE.MeshStandardMaterial({color:0x0C0C0C,metalness:0.92,roughness:0.12});
+  const chr=new THREE.MeshStandardMaterial({color:0x909090,metalness:1.0,roughness:0.04});
+  const vis=new THREE.MeshStandardMaterial({color:0x001830,emissive:0x001020,emissiveIntensity:0.8,metalness:0.95,roughness:0.02,transparent:true,opacity:0.9});
+  const EYE=new THREE.MeshStandardMaterial({color:0xFFCC00,emissive:0xFFAA00,emissiveIntensity:4.0,roughness:0.05});
+  const COR=new THREE.MeshStandardMaterial({color:0xFF8800,emissive:0xFF5500,emissiveIntensity:5.0,roughness:0.05});
+  const GLW=new THREE.MeshStandardMaterial({color:0xC9A84C,emissive:0xC9A84C,emissiveIntensity:1.4,roughness:0.3});
+  const SCN=new THREE.MeshStandardMaterial({color:0x00CCFF,emissive:0x00AAFF,emissiveIntensity:5.0});
+  const RED=new THREE.MeshStandardMaterial({color:0xFF3300,emissive:0xFF2200,emissiveIntensity:6.0});
+  const GRN=new THREE.MeshStandardMaterial({color:0x00FF88,emissive:0x00DD66,emissiveIntensity:4.0});
+
+  const bx=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+  const cy=(rt,rb,h,s,m)=>new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);
+  const sp=(r,m,sg=24)=>new THREE.Mesh(new THREE.SphereGeometry(r,sg,sg),m);
+  const tr=(r,t,m)=>new THREE.Mesh(new THREE.TorusGeometry(r,t,14,56),m);
+  const add=(p,...c)=>c.forEach(x=>{x.castShadow=true;p.add(x);});
+
+  const robot=new THREE.Group();scene.add(robot);
+
+  // TORSO
+  const tG=new THREE.Group();robot.add(tG);
+  add(tG,bx(1.6,1.9,1.0,drk));
+  [-0.88,0.88].forEach(x=>{
+    const s=bx(0.1,1.88,1.02,drk2);s.position.set(x,0,0);add(tG,s);
+    const g=bx(0.045,1.9,1.04,gld);g.position.set(x+(x<0?-0.04:0.04),0,0);add(tG,g);
+  });
+  const cp=bx(1.08,1.2,0.12,drk2);cp.position.set(0,0.15,0.52);add(tG,cp);
+  const cpg=bx(1.1,1.22,0.04,gld);cpg.position.set(0,0.15,0.54);add(tG,cpg);
+  const arc=sp(0.22,COR,32);arc.position.set(0,0.15,0.62);add(tG,arc);
+  const ar1=tr(0.32,0.032,GLW);ar1.rotation.x=Math.PI/2;ar1.position.set(0,0.15,0.61);add(tG,ar1);
+  const ar2=tr(0.44,0.02,gld);ar2.rotation.x=Math.PI/2;ar2.position.set(0,0.15,0.60);add(tG,ar2);
+  for(let i=0;i<4;i++){
+    const v1=bx(0.16,0.06,0.07,GLW);v1.position.set(-0.42,-0.12-i*0.15,0.53);add(tG,v1);
+    const v2=bx(0.16,0.06,0.07,GLW);v2.position.set(0.42,-0.12-i*0.15,0.53);add(tG,v2);
+  }
+  const wst=bx(1.62,0.09,1.02,gld);wst.position.set(0,-0.99,0);add(tG,wst);
+  const top=bx(1.62,0.07,1.02,gld);top.position.set(0,0.99,0);add(tG,top);
+
+  // NECK
+  const nG=new THREE.Group();nG.position.set(0,1.06,0);robot.add(nG);
+  add(nG,cy(0.22,0.3,0.2,18,drk2));
+  const nR=tr(0.33,0.03,gld);nR.rotation.x=Math.PI/2;nR.position.y=0.06;add(nG,nR);
+
+  // HEAD
+  const hG=new THREE.Group();hG.position.set(0,1.32,0);robot.add(hG);
+  add(hG,bx(1.18,1.04,0.98,drk));
+  const dm=sp(0.56,drk2,20);dm.position.y=0.46;dm.scale.set(1.06,0.52,0.9);add(hG,dm);
+  const fb=bx(1.2,0.08,1.0,gld);fb.position.set(0,0.38,0);add(hG,fb);
+  const cb=bx(1.2,0.06,1.0,gld);cb.position.set(0,-0.55,0);add(hG,cb);
+  const vsr=new THREE.Mesh(new THREE.BoxGeometry(0.94,0.32,0.12),vis);vsr.position.set(0,0.07,0.5);add(hG,vsr);
+  const vT=bx(0.97,0.35,0.045,gld);vT.position.set(0,0.07,0.53);add(hG,vT);
+  const sl=bx(0.94,0.024,0.022,SCN);sl.position.set(0,0.07,0.57);hG.add(sl);
+  const eL=sp(0.09,EYE,20);eL.position.set(-0.25,0.07,0.53);add(hG,eL);
+  const eR=sp(0.09,EYE,20);eR.position.set(0.25,0.07,0.53);add(hG,eR);
+  [[-0.25,0.07,0.53],[0.25,0.07,0.53]].forEach(p=>{
+    const h=sp(0.13,new THREE.MeshStandardMaterial({color:0xFFAA00,emissive:0xFF8800,emissiveIntensity:1.5,transparent:true,opacity:0.22}),12);
+    h.position.set(...p);hG.add(h);
+  });
+  for(let i=0;i<7;i++){const t=bx(0.055,0.046,0.07,GLW);t.position.set(-0.3+i*0.1,-0.24,0.51);add(hG,t);}
+  const mF=bx(0.76,0.1,0.06,gld);mF.position.set(0,-0.24,0.52);add(hG,mF);
+  add(hG,bx(1.06,0.14,0.86,drk2).position.set&&(()=>{const m=bx(1.06,0.14,0.86,drk2);m.position.set(0,-0.6,0);return m})());
+  [-0.64,0.64].forEach((x,idx)=>{
+    const e=bx(0.1,0.72,0.26,drk2);e.position.set(x,0.04,0);add(hG,e);
+    const et=bx(0.04,0.7,0.05,gld);et.position.set(x+(idx===0?-0.04:0.04),0.04,0.1);add(hG,et);
+    const dg=sp(0.055,GRN,8);dg.position.set(x+(idx===0?-0.07:0.07),0.22,0);add(hG,dg);
+    const dr=sp(0.038,RED,8);dr.position.set(x+(idx===0?-0.07:0.07),-0.02,0);add(hG,dr);
+  });
+  const aB=cy(0.048,0.068,0.16,14,gld);aB.position.set(0.32,0.58,0);add(hG,aB);
+  const aP=cy(0.022,0.022,0.44,8,chr);aP.position.set(0.32,0.86,0);add(hG,aP);
+  const aT=sp(0.06,RED,12);aT.position.set(0.32,1.1,0);add(hG,aT);
+  const a2B=cy(0.032,0.042,0.1,10,gld);a2B.position.set(-0.3,0.56,0);add(hG,a2B);
+  const a2P=cy(0.016,0.016,0.28,6,chr);a2P.position.set(-0.3,0.74,0);add(hG,a2P);
+  const a2T=sp(0.042,gld,10);a2T.position.set(-0.3,0.9,0);add(hG,a2T);
+
+  // ARMS
+  function arm(side){
+    const g=new THREE.Group(),s=side==='L'?-1:1;
+    const pa=bx(0.42,0.52,0.48,drk);pa.position.set(s*1.08,0.56,0);add(g,pa);
+    [0.83,0.3].forEach(y=>{const r=bx(0.44,0.07,0.5,gld);r.position.set(s*1.08,y,0);add(g,r);});
+    const sj=sp(0.24,chr,18);sj.position.set(s*0.96,0.44,0);add(g,sj);
+    const sjR=tr(0.28,0.025,gld);sjR.rotation.x=Math.PI/2;sjR.position.set(s*0.96,0.44,0);add(g,sjR);
+    const ua=bx(0.36,0.76,0.36,drk);ua.position.set(s*0.96,0,0);add(g,ua);
+    const uaS=bx(0.055,0.72,0.38,gld);uaS.position.set(s*(0.96-s*0.16),0,0);add(g,uaS);
+    const el=sp(0.2,drk2,16);el.position.set(s*0.96,-0.47,0);add(g,el);
+    const elR=tr(0.24,0.028,gld);elR.rotation.x=Math.PI/2;elR.position.set(s*0.96,-0.47,0);add(g,elR);
+    const fa=bx(0.31,0.64,0.31,drk2);fa.position.set(s*0.96,-0.88,0);add(g,fa);
+    const faS=bx(0.045,0.6,0.33,gld);faS.position.set(s*(0.96+s*0.14),-0.88,0);add(g,faS);
+    const wr=cy(0.18,0.21,0.12,16,gld);wr.position.set(s*0.96,-1.24,0);add(g,wr);
+    const hnd=bx(0.34,0.32,0.22,drk);hnd.position.set(s*0.96,-1.44,0);add(g,hnd);
+    const kr=bx(0.36,0.065,0.065,gld);kr.position.set(s*0.96,-1.3,0.1);add(g,kr);
+    for(let f=0;f<4;f++){
+      const fx=s*(0.80+f*0.078);
+      const f1=bx(0.058,0.19,0.058,drk2);f1.position.set(fx,-1.62,0);add(g,f1);
+      const f2=bx(0.05,0.15,0.05,drk);f2.position.set(fx,-1.84,0);add(g,f2);
+      const ft=sp(0.038,gld,8);ft.position.set(fx,-1.96,0);add(g,ft);
+      const kj=sp(0.034,chr,8);kj.position.set(fx,-1.54,0);add(g,kj);
+    }
+    return g;
+  }
+  const aL=arm('L'),aR=arm('R');tG.add(aL);tG.add(aR);
+
+  // LEGS
+  function leg(side){
+    const g=new THREE.Group(),s=side==='L'?-1:1;
+    const hip=sp(0.28,chr,16);hip.position.set(s*0.44,-1.06,0);add(g,hip);
+    const hR=tr(0.33,0.028,gld);hR.rotation.x=Math.PI/2;hR.position.set(s*0.44,-1.06,0);add(g,hR);
+    const th=bx(0.44,0.82,0.44,drk);th.position.set(s*0.44,-1.54,0);add(g,th);
+    const thF=bx(0.055,0.78,0.46,gld);thF.position.set(s*0.44,-1.54,0.22);add(g,thF);
+    const kn=bx(0.42,0.26,0.42,gld);kn.position.set(s*0.44,-2.0,0.04);add(g,kn);
+    const knJ=sp(0.25,drk2,14);knJ.position.set(s*0.44,-2.0,0);add(g,knJ);
+    const sh=bx(0.38,0.76,0.40,drk2);sh.position.set(s*0.44,-2.44,0);add(g,sh);
+    [[-2.23],[-2.8]].forEach(([y])=>{const r=bx(0.4,0.065,0.42,gld);r.position.set(s*0.44,y,0);add(g,r);});
+    const an=cy(0.19,0.24,0.13,14,gld);an.position.set(s*0.44,-2.88,0);add(g,an);
+    const ft=bx(0.42,0.22,0.66,drk);ft.position.set(s*0.44,-3.08,0.1);add(g,ft);
+    const ftS=bx(0.44,0.07,0.68,gld);ftS.position.set(s*0.44,-3.22,0.1);add(g,ftS);
+    return g;
+  }
+  robot.add(leg('L'));robot.add(leg('R'));
+  const lL=robot.children[robot.children.length-2];
+  const lR=robot.children[robot.children.length-1];
+
+  // PLATFORM
+  const plt=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.7,0.14,80),new THREE.MeshStandardMaterial({color:0x0A0A0A,metalness:0.99,roughness:0.06}));
+  plt.position.y=-3.32;plt.receiveShadow=true;scene.add(plt);
+  const pR1=tr(2.48,0.05,GLW);pR1.rotation.x=Math.PI/2;pR1.position.y=-3.25;scene.add(pR1);
+  const pR2=tr(1.75,0.03,gld);pR2.rotation.x=Math.PI/2;pR2.position.y=-3.25;scene.add(pR2);
+  const gDisc=new THREE.Mesh(new THREE.CircleGeometry(2.3,80),new THREE.MeshBasicMaterial({color:0xC9A84C,transparent:true,opacity:0.035}));
+  gDisc.rotation.x=-Math.PI/2;gDisc.position.y=-3.24;scene.add(gDisc);
+
+  // ORBS
+  const orbs=[];
+  for(let i=0;i<10;i++){
+    const o=new THREE.Mesh(new THREE.SphereGeometry(0.03+Math.random()*0.07,10,10),
+      new THREE.MeshStandardMaterial({color:0xC9A84C,emissive:0xC9A84C,emissiveIntensity:2+Math.random()*4,transparent:true,opacity:0.6+Math.random()*0.4}));
+    o.userData={a:(i/10)*Math.PI*2,rad:1.5+Math.random()*1.2,spd:0.2+Math.random()*0.7,yB:-0.3+Math.random()*2.2,yA:0.2+Math.random()*0.4,yF:0.3+Math.random()*0.5,yP:Math.random()*Math.PI*2};
+    scene.add(o);orbs.push(o);
+  }
+
+  // LIGHTS
+  scene.add(new THREE.AmbientLight(0x111111,1.1));
+  const kL=new THREE.DirectionalLight(0xFFEEDD,4.5);kL.position.set(5,7,6);kL.castShadow=true;kL.shadow.mapSize.width=kL.shadow.mapSize.height=2048;scene.add(kL);
+  const fL=new THREE.DirectionalLight(0x334466,1.6);fL.position.set(-6,3,-4);scene.add(fL);
+  const rL=new THREE.DirectionalLight(0xC9A84C,2.2);rL.position.set(0,5,-7);scene.add(rL);
+  const cL=new THREE.PointLight(0xFF8800,5.0,3.5);cL.position.set(0,0.15,1.2);scene.add(cL);
+  const eL2=new THREE.PointLight(0xFFCC00,3.5,2.2);eL2.position.set(0,1.4,1.2);scene.add(eL2);
+  scene.fog=new THREE.FogExp2(0x060606,0.032);
+
+  // MOUSE — direction aware
+  let mx=0,my=0,tx=0,ty=0,prevMx=0,velX=0;
+  document.addEventListener('mousemove',e=>{prevMx=mx;mx=(e.clientX/innerWidth-0.5)*2;my=(e.clientY/innerHeight-0.5)*2;velX=mx-prevMx;});
+  document.addEventListener('touchmove',e=>{mx=(e.touches[0].clientX/innerWidth-0.5)*2;my=(e.touches[0].clientY/innerHeight-0.5)*2;},{passive:true});
+
+  let ET=0;
+  function animate(){
+    requestAnimationFrame(animate);ET+=0.016;
+    tx+=(mx-tx)*0.05;ty+=(my-ty)*0.05;
+    const lean=tx*0.065;
+    robot.position.y=Math.sin(ET*0.75)*0.1;
+    robot.rotation.y=tx*0.44+Math.sin(ET*0.25)*0.04;
+    robot.rotation.z=-lean;
+    hG.rotation.y=tx*0.34;hG.rotation.x=-ty*0.2;hG.rotation.z=-lean*0.45;
+    tG.scale.x=1+Math.sin(ET*1.05)*0.008;tG.scale.z=1+Math.cos(ET*1.05)*0.008;
+    aL.rotation.x=Math.sin(ET*0.88)*0.12-0.06;aR.rotation.x=-Math.sin(ET*0.88)*0.12-0.06;
+    aL.rotation.z=Math.sin(ET*0.5)*0.05+lean*0.3;aR.rotation.z=-Math.sin(ET*0.5)*0.05+lean*0.3;
+    lL.rotation.x=Math.sin(ET*0.55)*0.05;lR.rotation.x=-Math.sin(ET*0.55)*0.05;
+    const pp=1+Math.sin(ET*2.6)*0.15;arc.scale.setScalar(pp);cL.intensity=4.5+Math.sin(ET*2.6)*2.5;
+    sl.position.y=0.07+Math.sin(ET*2.0)*0.11;sl.material.emissiveIntensity=3.5+Math.sin(ET*3.5)*2.5;
+    aT.material.emissiveIntensity=4+Math.sin(ET*2.2)*4;
+    const blnk=(ET%5)<0.14?Math.max(0,1-(ET%5)/0.07):1;eL.scale.y=eR.scale.y=blnk;
+    pR1.material.emissiveIntensity=0.7+Math.sin(ET*1.3)*0.4;pR2.rotation.y=ET*0.22;
+    gDisc.material.opacity=0.025+Math.sin(ET*1.1)*0.015;
+    orbs.forEach(o=>{
+      const d=o.userData;d.a+=d.spd*0.016;
+      o.position.x=Math.cos(d.a)*d.rad+tx*0.1;
+      o.position.z=Math.sin(d.a)*d.rad-0.6;
+      o.position.y=d.yB+Math.sin(ET*d.yF+d.yP)*d.yA-0.8;
+      o.material.emissiveIntensity=2+Math.sin(ET*2+d.yP)*2;
+    });
+    renderer.render(scene,cam);
+  }
+  animate();
+  window.addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());});
+})();
+</script>
+</body>
+</html>
